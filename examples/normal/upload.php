@@ -1,13 +1,13 @@
 <?php
-require 'vendor/autoload.php';
+require '../../vendor/autoload.php';
 
 use Zigtecnologia\Upload\Facades\Upload;
 
 try {
     $result = Upload::make()
-        ->extensions(['jpg', 'png', 'pdf'])
+        ->extensions(['jpg', 'png', 'pdf', 'jpeg'])
         ->maxSize(10)
-        ->folder('docs')
+        ->folder('../..//uploads/docs')
         ->upload($_FILES['arquivo']);
 
     echo $result;
